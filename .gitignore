@@ -1,0 +1,8 @@
+/build/
+*.test
+*.out
+.DS_Store
+
+# Artideck server state
+.artideck/artifacts/.state/
+.artideck/artifacts/*/*/.artifact-id
