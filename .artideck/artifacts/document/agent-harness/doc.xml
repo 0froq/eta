@@ -1,0 +1,326 @@
+<doc>
+  <h1 id="VHFTshbu">eta:一个 Go 写的简洁 agent harness</h1>
+  <p id="t102vPZL">要建的是 eta,一个用 Go 写的终端 coding agent,形态学 pi:单一职责、结构清楚、不带全家桶。会话格式对齐 pi 1.9.1 的 JSONL 树,界面用 bubbletea 自己写,第一版做全屏 TUI,不做扩展宿主。这份文档已经收敛,读起来就是可以照着做的那一版。</p>
+  <h2 id="i3hmibOd">意图与来由</h2>
+  <p id="fDUao6Gw">你是不少 agent 产品的重度用户,但没自己做过 agent 开发。Go 有意思,agent 是热的,你想亲手做一次。你判断自己强在架构决策和品味,不在堆代码量。Go 你不熟,所以这个项目不是手写代码的项目:你定方向、审架构,实现交给 agent。这约束了设计,每个里程碑都要能用一条命令验收,不靠手感,也不要求你读 Go 代码才知道做对了没。</p>
+  <p id="zjrnXmjs">成功标准不是功能多少,而是两件事:一是你自己真的日常跑在它上面(你把「我自己一定用」当成做东西的硬标准,最终验收就是拿它当默认 agent 跑满一周);二是三年后回头看架构仍然成立。失败的定义是摊得太大、在 60% 处停住。</p>
+  <p id="thOhFrL_">名字定了 η eta,取自 λ 演算里的 η-归约:把多余的抽象去掉。它对应的是这个项目要的「简洁」,而不是功能少。</p>
+  <h2 id="AakfxEeP">目标</h2>
+  <ul id="IQ4sLj6q">
+    <li id="BdVpqc0P">一个 Go 单二进制的 CLI,命令叫 <code>eta</code>,不带 Node、不带 Python 运行时依赖。</li>
+    <li id="VxC0Kugj">终端全屏 TUI 从第一天就在场,不做「先无界面再说」的过渡。但 loop、会话、工具不依赖 TUI,另开一个非交互入口供验证。</li>
+    <li id="XHirT802">会话写自己的目录,格式对齐 pi 1.9.1 的 JSONL 树,能和 pi 互相解析。</li>
+    <li id="z8J_Zd9D">provider 先接本机 magpie 中转的 OpenAI 兼容口,第二家接同一中转的 Anthropic messages 口:同一个中转、两套协议,专门用来逼出抽象的漏洞。</li>
+    <li id="hsyzmfAJ">工具只要四个:<code>read</code>、<code>write</code>、<code>edit</code>、<code>bash</code>。读图片和 bash 后台长任务也算进来,和 pi 的默认集一致。</li>
+    <li id="COu2pK1u">加载 <code>AGENTS.md</code> 和 skills,发现规则沿用 pi。</li>
+  </ul>
+  <h2 id="2FkfHBqq">非目标与反目标</h2>
+  <ul id="RnZnOG4P">
+    <li id="tSeKg6dq">v1 不做扩展宿主。代码里留一个 <code>ExtensionHost</code> 接口,实现是空壳。</li>
+    <li id="MYCZIb-b">不兼容 pi-tui。eta 的界面自己写,不背 pi 终端组件库的账。</li>
+    <li id="VRKx8F8V">不做 MCP、不做 codemode 沙箱、不做 web 界面、不做多 agent 编排、不做云同步、不接 OAuth 登录(订阅账号的 token 刷新是独立子系统,不进 v1)。</li>
+    <li id="yg_lVl2o">不追求和 pi 功能对齐。pi 是参考实现,不是待办清单。</li>
+    <li id="SU1dC0Ak">反目标:为了「完整」而引入插件系统、数据库或后台服务。出现这种冲动时,先问它能不能等到 v2。</li>
+  </ul>
+  <h2 id="ADtdUbki">约束</h2>
+  <ul id="VS-4TkIT">
+    <li id="saSQe8g_">语言纯 Go,终端 UI 用 bubbletea 加 lipgloss(你的决定,你说 Go 这边听我的)。</li>
+    <li id="lOxQVkhY">会话格式对齐 pi 1.9.1 的 <code>docs/session-format.md</code>:每条带 <code>id</code> 和 <code>parentId</code>,时间戳 ISO 8601,逐行 JSON,首行是 <code>{&quot;type&quot;:&quot;session&quot;,&quot;version&quot;:3,...}</code>。不要照 pi 0.80 的旧格式实现,旧版只有 9 种条目且没有 <code>usage</code>。</li>
+    <li id="KVjPxZKY">会话目录是 <code>~/.eta/sessions/--&lt;cwd 的 slug&gt;--/&lt;时间戳&gt;_&lt;uuid&gt;.jsonl</code>。不写进 pi 的目录,只在格式上兼容。</li>
+    <li id="2KNJ6WFm">不引入数据库。会话文件是唯一事实来源,索引以后再加。</li>
+    <li id="0CQqQg8F">不做权限确认层,sandbox 交给使用者,和 pi 一致。</li>
+    <li id="A1b-XyYg">仓库位置 <code>~/code/0froq/agent-harness</code>,模块名 <code>eta</code>(具体 module path 实现时定)。</li>
+  </ul>
+  <h2 id="75SJT3uU">决定表</h2>
+  <table id="6QOrkzsP">
+    <tr>
+      <th>
+        <p>决定</p>
+      </th>
+      <th>
+        <p>取值</p>
+      </th>
+      <th>
+        <p>来源</p>
+      </th>
+    </tr>
+    <tr>
+      <td>
+        <p>语言</p>
+      </td>
+      <td>
+        <p>Go,纯二进制</p>
+      </td>
+      <td>
+        <p>你</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>名字</p>
+      </td>
+      <td>
+        <p>η eta,命令行与项目同名,接受搜索被模板引擎淹没</p>
+      </td>
+      <td>
+        <p>你</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>终端 UI</p>
+      </td>
+      <td>
+        <p>bubbletea + lipgloss</p>
+      </td>
+      <td>
+        <p>你</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>会话存储</p>
+      </td>
+      <td>
+        <p>自己的 <code>~/.eta/sessions/</code>,格式对齐 pi 1.9.1</p>
+      </td>
+      <td>
+        <p>你</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>第一版形态</p>
+      </td>
+      <td>
+        <p>直接 TUI,另留 <code>eta -p</code> 非交互入口</p>
+      </td>
+      <td>
+        <p>你(前半)+ 我(后半)</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>动手方式</p>
+      </td>
+      <td>
+        <p>直接搭骨架,边读 pi 边写,不先出源码地图</p>
+      </td>
+      <td>
+        <p>你</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>第一家 provider</p>
+      </td>
+      <td>
+        <p>本机 magpie 的 OpenAI 兼容口</p>
+      </td>
+      <td>
+        <p>你</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>第二家 provider</p>
+      </td>
+      <td>
+        <p>magpie 的 Anthropic messages 口</p>
+      </td>
+      <td>
+        <p>我,你没反对</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>凭据来源</p>
+      </td>
+      <td>
+        <p>只读 <code>~/.pi/agent/models.json</code> 的 magpie 条目,环境变量可覆盖</p>
+      </td>
+      <td>
+        <p>我(你没指定,我定的)</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>上下文文件</p>
+      </td>
+      <td>
+        <p>加载 <code>AGENTS.md</code> 和 skills,发现规则沿用 pi</p>
+      </td>
+      <td>
+        <p>你</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>扩展</p>
+      </td>
+      <td>
+        <p>v1 不做宿主,只留接口</p>
+      </td>
+      <td>
+        <p>你</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>额外能力</p>
+      </td>
+      <td>
+        <p>图片读取与粘贴、思考档位键位、bash 后台长任务,三样都要</p>
+      </td>
+      <td>
+        <p>你</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>参考顺序</p>
+      </td>
+      <td>
+        <p>pi 精读、dim 只看编排、crush 看 Go 侧分层</p>
+      </td>
+      <td>
+        <p>你</p>
+      </td>
+    </tr>
+  </table>
+  <h2 id="hTt6BNJo">架构</h2>
+  <mermaid id="7JuOuFPA">flowchart LR
+  TUI --&gt; Loop
+  Loop --&gt; Provider
+  Loop --&gt; Tools
+  Loop --&gt; Session
+  Session --&gt; JSONL[&quot;.eta/sessions/*.jsonl&quot;]
+  Tools --&gt; FS[&quot;文件系统与子进程&quot;]</mermaid>
+  <p id="gc_M5PDq">五层,单向依赖:界面层只调 agent 循环,循环只通过接口调 provider、工具和会话。</p>
+  <codeblock id="Wfltii0d" lang="text">cmd/eta/main.go        启动、参数、-p 入口、配置加载
+internal/tui/          bubbletea 模型:transcript、editor、status
+internal/agent/        agent loop、turn、steering 队列、abort
+internal/provider/     流式接口 + openai-completions、anthropic-messages 两个实现
+internal/tools/        read、write、edit、bash(含后台任务)
+internal/session/      条目类型、读写、活动分支重建
+internal/context/      AGENTS.md 与 skills 发现、系统提示组装
+internal/config/       模型、provider、settings、从 pi 配置读 magpie
+internal/ext/          ExtensionHost 接口,v1 为空实现</codeblock>
+  <h3 id="_HXyIOhn">agent 循环</h3>
+  <p id="nc16v5V-">照 pi 的形状做,不发明新模型。一次 run:用户消息追加到活动分支,然后循环「用系统提示、活动分支、工具定义、模型设置组装请求,流式拿到回复,追加助手消息,依次执行工具调用并追加结果」,直到某一轮既没有工具结果也没有排队消息为止。</p>
+  <ul id="oKuniE0d">
+    <li id="3_hvFKnP">steering 消息在助手这一轮之后插入,follow-up 消息等这轮干完再进。abort 取消当前 run,把排队消息退回输入框,并终止还活着的后台 bash。</li>
+    <li id="3u3L25I-">上下文只从活动分支重建,不做全局扫描。</li>
+    <li id="vzTXMKxS">压缩是插入一条摘要条目,原条目保留。v1 只在手动 <code>/compact</code> 时触发,自动阈值留给实现时定。</li>
+  </ul>
+  <h3 id="K2_VH0vc">provider</h3>
+  <p id="Cx2krsJT">接口两条:流式事件和请求。事件至少区分文本增量、reasoning 增量、工具调用增量、usage、结束原因。请求带模型、系统提示、消息、工具定义、思考档位。</p>
+  <p id="9LKj0RF9">第一个实现:openai-completions,打 <code>http://127.0.0.1:3425/v1</code>。第二个实现:anthropic-messages,打同一个中转的 Anthropic 口(<code>http://127.0.0.1:3425</code>,你 <code>models.json</code> 里已经有一个模型在用)。两套协议的流式增量、工具调用增量、reasoning 块、usage 统计形状都不一样,这就是第二家存在的意义:逼出抽象里漏掉的东西。凭据从 <code>~/.pi/agent/models.json</code> 的 magpie 条目读,环境变量 <code>ETA_API_KEY</code> 和 <code>ETA_BASE_URL</code> 优先。</p>
+  <h3 id="L0-3f6G3">会话</h3>
+  <p id="BE8tfZAk">pi 1.9.1 有 13 种条目类型,v1 实现 8 种:<code>session</code>、<code>message</code>、<code>model_change</code>、<code>thinking_level_change</code>、<code>usage</code>、<code>compaction</code>、<code>label</code>、<code>session_info</code>。其余四种(<code>branch_summary</code>、<code>context_edit</code>、<code>custom</code>、<code>custom_message</code>)是扩展功能用的,等 v2。</p>
+  <p id="hOinEe9Z">写入用追加模式加文件锁,一个会话文件同时只有一个写者。读取沿 <code>parentId</code> 回溯到根,重建活动分支。遇到未实现的条目类型不报错也不丢弃:按原始 JSON 保留在内存里,追加时绝不改写已有行。这样 eta 打开任何 pi 会话文件都不会损坏它。</p>
+  <h3 id="yI5iZERA">上下文文件与 skills</h3>
+  <p id="mvRV4ypi">发现规则沿用 pi:全局目录 <code>~/.pi/agent/</code>,项目从 cwd 向上查找,<code>.agents/skills/</code> 也算作 skills 目录。启动时把 <code>AGENTS.md</code> 拼进系统提示,skill 只把名字和描述送进上下文,完整 <code>SKILL.md</code> 按需加载。斜杠入口形如 <code>/skill:name</code>。</p>
+  <h3 id="HHFB_xqu">工具</h3>
+  <p id="UoEAqiy_">四个工具都成对出现在模型上下文和 TUI 卡片里。工具结果超长截断沿用 pi 的尺度:2000 行或 50KB,先到者截断,截断时明确告诉模型被截了。</p>
+  <ul id="RdULKhUv">
+    <li id="Qz9P8z7k"><code>read</code>:路径、offset、limit,默认 2000 行。目标是图片时返回图片内容块。</li>
+    <li id="EfKOn4Ak"><code>write</code>:整文件覆写,自动建父目录。</li>
+    <li id="yosnHboh"><code>edit</code>:若干组「原文片段 → 替换文本」,每组原文必须在文件里唯一匹配,否则整批失败并回报冲突位置。</li>
+    <li id="6EOqgDP2"><code>bash</code>:命令、超时,以及 <code>run_in_background</code>。后台任务有 id,能列、能取输出、能杀;abort 时一并终止。输出被截断时保留首尾。</li>
+  </ul>
+  <h3 id="5kxCPwsQ">TUI</h3>
+  <p id="X48PCp7Q">单列布局,三块:transcript(可滚动)、输入框(多行,支持粘贴图片)、状态行(模型、思考档、上下文用量、cwd、git 分支)。流式文本直接渲染进最后一条助手消息,工具调用是默认折叠的卡片,可就地展开。</p>
+  <p id="nXb5px2r">按键:Enter 发送,Ctrl+J 换行,Ctrl+O 展开工具输出,Ctrl+C 中断当前 run,Ctrl+T 切思考档位,Esc 退出输入模式,<code>/</code> 开头是斜杠命令。斜杠命令 v1:<code>/model</code>、<code>/resume</code>、<code>/compact</code>、<code>/quit</code>、<code>/skill:name</code>。</p>
+  <p id="3z8T-a60">消息内容块从第一天就是联合类型:文本、图片、工具调用、工具结果。类型里预留图片,provider 两家都要实现图片输入。</p>
+  <h2 id="7QuKWNue">里程碑与验收</h2>
+  <p id="a8tgUxNO">每个里程碑的验收都要求当场跑出来看见,不接受「应该能行」。</p>
+  <table id="zeRaPNtu">
+    <tr>
+      <th>
+        <p>阶段</p>
+      </th>
+      <th>
+        <p>做什么</p>
+      </th>
+      <th>
+        <p>验收</p>
+      </th>
+    </tr>
+    <tr>
+      <td>
+        <p>M0</p>
+      </td>
+      <td>
+        <p>骨架:go.mod、main、config、空 TUI</p>
+      </td>
+      <td>
+        <p><code>eta</code> 启动后出现三块布局,<code>--version</code> 正常</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>M1</p>
+      </td>
+      <td>
+        <p>openai-completions provider,流式文本上屏</p>
+      </td>
+      <td>
+        <p>打 magpie 发一条 prompt,逐字出现,状态行有 token 用量</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>M2</p>
+      </td>
+      <td>
+        <p>四个工具、工具卡片、图片读取、后台 bash</p>
+      </td>
+      <td>
+        <p>在临时仓库里读文件、改文件、跑 <code>git status</code>,读一张图,起一个后台命令再杀掉,diff 与预期一致</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>M3</p>
+      </td>
+      <td>
+        <p>会话写入、恢复、<code>/resume</code>、上下文文件与 skills</p>
+      </td>
+      <td>
+        <p>重启后恢复上下文;能解析一份真实 pi 会话的副本;启动时看到 AGENTS.md 与 skill 列表生效</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>M4</p>
+      </td>
+      <td>
+        <p>anthropic-messages provider、<code>/model</code>、Ctrl+T、 abort 与 steering</p>
+      </td>
+      <td>
+        <p>同一会话里两家 provider 都能跑;连续真实使用 30 分钟不出错;中断后排队消息回到输入框</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <p>M5</p>
+      </td>
+      <td>
+        <p>一致性对照:同一 prompt 分别跑 pi 和 eta</p>
+      </td>
+      <td>
+        <p>两份会话条目结构一致,差异只在 id 与 usage 细节</p>
+      </td>
+    </tr>
+  </table>
+  <p id="Mj6FdUNr">整体验收标准:在 dotfiles 仓库里用 eta 完成一次真实任务(读文件、改文件、跑检查),然后连续一周把它当默认 agent 用。做不到这一条,项目就算没成。</p>
+  <p id="ZQt1UTm2">为了让 M4、M5 能机器验收而不是肉眼对:loop、会话、工具做成不依赖 TUI 的 core,暴露 <code>eta -p &quot;&lt;prompt&gt;&quot;</code>。M5 加一个校验脚本,把两份 JSONL 规范化后比对条目结构。</p>
+  <h2 id="5q1tIuqp">留给实现时的判断</h2>
+  <p id="iHz81VTj">下面这些我故意不定,做到那一步按手感定,不需要再回来确认:包名与 module path、TUI 组件拆分粒度、provider 重试与超时策略、压缩触发阈值、配置文件格式与位置、日志与调试出口。</p>
+  <h2 id="QLnB-kKJ">本轮用到的工件</h2>
+  <p id="BgctqghL">三轮问答的 16 个问题全部落定,答案在上面决定表和正文里。没有额外的白板或画板。设计文档本体在仓库的 <code>.artideck/artifacts/document/agent-harness/doc.xml</code>,批准后我会在 <code>docs/artideck/specs/</code> 写指针并一起提交。</p>
+  <h2 id="zmp87YkE">批准</h2>
+  <p id="B0beXQ6i">照着这份做没问题就选通过;有要改的选修改,或直接在对应段落留言。<ask id="approve"><option value="approve">通过,开始做</option><option value="revise">要改</option></ask></p>
+</doc>
+

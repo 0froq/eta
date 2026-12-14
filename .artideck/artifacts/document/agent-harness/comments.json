@@ -1,0 +1,862 @@
+{
+  "version": 1,
+  "threads": [
+    {
+      "id": "3q-L2ch4gm",
+      "anchor": {
+        "blockId": "sx-org4x",
+        "quote": "",
+        "ask": "why-now",
+        "choice": null,
+        "answer": "觉得 go 很有意思，想试试，且现在 agent 很热，我是很多 agent 产品的用户，但我没有自己做过开发，但我认为我很多时候在架构决策上是有一定能力和品味的，所以我想试试。"
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T07:14:37.294Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "8A08h6SWHh",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "觉得 go 很有意思，想试试，且现在 agent 很热，我是很多 agent 产品的用户，但我没有自己做过开发，但我认为我很多时候在架构决策上是有一定能力和品味的，所以我想试试。",
+          "at": "2026-12-14T07:14:37.294Z"
+        }
+      ]
+    },
+    {
+      "id": "RpZ30wI6JqDOymcB3d_S6",
+      "anchor": {
+        "blockId": "Es-ReNbf",
+        "quote": "定死 Go。"
+      },
+      "status": "resolved",
+      "statusAt": "2026-12-14T07:24:20.004Z",
+      "statusBy": "agent",
+      "statusName": "Pi",
+      "messages": [
+        {
+          "id": "7AV0YkGUnf",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "我同意",
+          "at": "2026-12-14T07:19:34.450Z"
+        },
+        {
+          "id": "OEvPDai0Th",
+          "author": "agent",
+          "name": "Pi",
+          "text": "收到,Go 定死。这句话所在的段落本轮改写时收进了「已经定的」清单,顺带把 provider 层要自己写这件事放进了第二轮第 5 题。",
+          "at": "2026-12-14T07:23:51.854Z"
+        }
+      ]
+    },
+    {
+      "id": "hihOOQ71ul",
+      "anchor": {
+        "blockId": "dtnYGMTz",
+        "quote": "",
+        "ask": "compat-tier",
+        "choice": null,
+        "answer": "反而文件资源都是小事，我想的是 extension，因为 pi 本身就是简约框架，我们要做的也是简约框架，虽然框架本地简约，但肯地很多用户会想要更全的功能，所以 pi 会有很多成熟的 extension，我认为如果能兼容的话，就不用重复造那么多轮子了。skills、模板什么的都是小事，因为就一两个文件的事，无所谓。"
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T07:17:20.964Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "86z-r5F_A9",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "反而文件资源都是小事，我想的是 extension，因为 pi 本身就是简约框架，我们要做的也是简约框架，虽然框架本地简约，但肯地很多用户会想要更全的功能，所以 pi 会有很多成熟的 extension，我认为如果能兼容的话，就不用重复造那么多轮子了。skills、模板什么的都是小事，因为就一两个文件的事，无所谓。",
+          "at": "2026-12-14T07:17:20.964Z"
+        }
+      ]
+    },
+    {
+      "id": "4rJkqnQwAS",
+      "anchor": {
+        "blockId": "JgYnneYs",
+        "quote": "",
+        "ask": "session-format",
+        "choice": null,
+        "answer": "我不知道较为共识的格式是什么，以及我不知道可以如何优化这个选型。"
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T07:18:15.780Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "rcirsBUg6i",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "我不知道较为共识的格式是什么，以及我不知道可以如何优化这个选型。",
+          "at": "2026-12-14T07:18:15.780Z"
+        }
+      ]
+    },
+    {
+      "id": "qpBf50euTg",
+      "anchor": {
+        "blockId": "htTpGFp9",
+        "quote": "",
+        "ask": "name",
+        "choice": "eta",
+        "answer": null
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T07:19:23.533Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "3sH3X5XmAw",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "η eta",
+          "at": "2026-12-14T07:19:23.533Z"
+        }
+      ]
+    },
+    {
+      "id": "gaPj69vr1v",
+      "anchor": {
+        "blockId": "*",
+        "quote": "",
+        "submit": true,
+        "asks": [
+          "why-now",
+          "stack",
+          "compat-tier",
+          "session-format",
+          "name",
+          "refs"
+        ]
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T07:19:34.450Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "IMNgHOR7av",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "Submitted the answers",
+          "at": "2026-12-14T07:19:34.450Z"
+        }
+      ]
+    },
+    {
+      "id": "528oA03dA-",
+      "anchor": {
+        "blockId": "ea3b_cQR",
+        "quote": "",
+        "ask": "why-now",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T07:23:25.096Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "oOTdYiH_Xv",
+          "author": "agent",
+          "name": "Pi",
+          "text": "记下:Go 有意思、agent 热、重用户但没做过开发,强项在架构判断。据此成功标准写成:自己真的跑在自己的东西上,架构三年后仍成立;失败风险是大而停在中途。",
+          "at": "2026-12-14T07:23:25.096Z"
+        }
+      ]
+    },
+    {
+      "id": "s2yU-0wIr-",
+      "anchor": {
+        "blockId": "QkPlopiB",
+        "quote": "",
+        "ask": "stack",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T07:23:25.310Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "EEs4BEING5",
+          "author": "agent",
+          "name": "Pi",
+          "text": "纯 Go,已确认。provider 层要自己写,已计入第二轮第 5 题。",
+          "at": "2026-12-14T07:23:25.310Z"
+        }
+      ]
+    },
+    {
+      "id": "WfypuNMoDU",
+      "anchor": {
+        "blockId": "0LcPhe7T",
+        "quote": "",
+        "ask": "compat-tier",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T07:23:25.518Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "kHXC8yKi6x",
+          "author": "agent",
+          "name": "Pi",
+          "text": "你推翻了 A 档建议,extension 兼容升为第一优先级。已查:79 个示例扩展中约 88% 只用事件、命令、工具、exec,只 7 个碰渲染器,真正工作量是 shim node:fs/path/child_process 和 pi-tui 引用。改为第二轮第 1 题三档宿主方案。",
+          "at": "2026-12-14T07:23:25.518Z"
+        }
+      ]
+    },
+    {
+      "id": "yHcHyRiXb_",
+      "anchor": {
+        "blockId": "crXmGQ2s",
+        "quote": "",
+        "ask": "session-format",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T07:23:25.727Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "O_znlvO0H6",
+          "author": "agent",
+          "name": "Pi",
+          "text": "共识格式不存在,选型由我给方案。已查:pi 是 13 种条目的 JSONL 树,crush 用 SQLite,opencode 正迁 SQLite。改用新问题 session-store。",
+          "at": "2026-12-14T07:23:25.727Z"
+        }
+      ]
+    },
+    {
+      "id": "DJh3R6UHTj",
+      "anchor": {
+        "blockId": "xkFsCHbG",
+        "quote": "",
+        "ask": "name",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T07:23:25.932Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "wDMBQp5E-j",
+          "author": "agent",
+          "name": "Pi",
+          "text": "η eta 已定。查了占用:npm 的 eta 被一个 JS 模板引擎占用,brew 与 GitHub 组织都没有 eta。搜索冲突单列为第二轮第 6 题。",
+          "at": "2026-12-14T07:23:25.932Z"
+        }
+      ]
+    },
+    {
+      "id": "EzhtnwUKMN",
+      "anchor": {
+        "blockId": "_o7BahHb",
+        "quote": "",
+        "ask": "refs",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T07:23:26.138Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "BHGmGkeifr",
+          "author": "agent",
+          "name": "Pi",
+          "text": "按清单来:pi 精读、dim 只看编排、crush 看 Go 侧分层。已并入第二轮第 4 题的交付顺序讨论。",
+          "at": "2026-12-14T07:23:26.138Z"
+        }
+      ]
+    },
+    {
+      "id": "b6Q50ngnoKS2ISsO4KNVO",
+      "anchor": {
+        "blockId": "qlR263Si",
+        "quote": "你确实跑在自己写的东西上,而且三年后回头看,架构选择仍然成立。"
+      },
+      "status": "resolved",
+      "statusAt": "2026-12-14T08:57:20.264Z",
+      "statusBy": "agent",
+      "statusName": "Pi",
+      "messages": [
+        {
+          "id": "yyDG1zuMPw",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "合理。我一定是要自己使用这个东西的，这是我做东西的一个硬标准。",
+          "at": "2026-12-14T08:44:22.898Z"
+        },
+        {
+          "id": "RYbvdRYLXX",
+          "author": "agent",
+          "name": "Pi",
+          "text": "记下了,「自己一定用」写成硬标准,最终验收就是连续一周当默认 agent 用。这条已经是设计里的整体验收。",
+          "at": "2026-12-14T08:56:24.126Z"
+        },
+        {
+          "id": "0nlQeNBZ3J",
+          "author": "agent",
+          "name": "Pi",
+          "text": "已写进设计:最终验收就是拿 eta 当默认 agent 跑满一周,这条现在是硬标准。",
+          "at": "2026-12-14T08:57:19.971Z"
+        }
+      ]
+    },
+    {
+      "id": "wObSy67QTuW5DN0fVKB0z",
+      "anchor": {
+        "blockId": "k3SY09af",
+        "quote": "终端 UI 技术栈:bubbletea + lipgloss(我的建议)"
+      },
+      "status": "resolved",
+      "statusAt": "2026-12-14T08:57:21.128Z",
+      "statusBy": "agent",
+      "statusName": "Pi",
+      "messages": [
+        {
+          "id": "JyA3MsYJMC",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "可以按照你的建议，go 这边我不熟悉",
+          "at": "2026-12-14T08:44:22.898Z"
+        },
+        {
+          "id": "vKBvKdUP-D",
+          "author": "agent",
+          "name": "Pi",
+          "text": "那就按 bubbletea + lipgloss 定。你这句「go 这边我不熟悉」我写进设计了:代码主要由 agent 写,你的角色是定方向和审架构,所以每个里程碑都要能用一条命令验收,不靠手感判断。",
+          "at": "2026-12-14T08:56:24.640Z"
+        },
+        {
+          "id": "UUP6T9tt5T",
+          "author": "agent",
+          "name": "Pi",
+          "text": "bubbletea + lipgloss 已定。你「go 我不熟悉」这句已写进设计,直接约束了里程碑:每一步都要能用一条命令验收,不靠手感。",
+          "at": "2026-12-14T08:57:20.629Z"
+        }
+      ]
+    },
+    {
+      "id": "TGB_hXoPKi",
+      "anchor": {
+        "blockId": "F7ijrmIM",
+        "quote": "",
+        "ask": "ext-host",
+        "choice": "later",
+        "answer": null
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:42:34.296Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "d0xaXzXGoU",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "C:第一版不做扩展,先留接口",
+          "at": "2026-12-14T08:42:34.296Z"
+        }
+      ]
+    },
+    {
+      "id": "Q-M7CcZesc",
+      "anchor": {
+        "blockId": "StbgaEJn",
+        "quote": "",
+        "ask": "session-store",
+        "choice": "pi-jsonl",
+        "answer": null
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:43:00.458Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "NPKkl1eHXx",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "直接采用 pi 的 JSONL 树",
+          "at": "2026-12-14T08:43:00.458Z"
+        }
+      ]
+    },
+    {
+      "id": "tX7tMEkTbe",
+      "anchor": {
+        "blockId": "KmwZRfCq",
+        "quote": "",
+        "ask": "v1-scope",
+        "choice": "tui",
+        "answer": null
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:43:17.379Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "NlbFRpIHPa",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "直接上 bubbletea 全屏界面",
+          "at": "2026-12-14T08:43:17.379Z"
+        }
+      ]
+    },
+    {
+      "id": "z8tp3a8xDCVbyT-ga1KFT",
+      "anchor": {
+        "blockId": "_7Y8dRBL",
+        "quote": "TUI 是 pi-tui 兼容里最难的一块"
+      },
+      "status": "resolved",
+      "statusAt": "2026-12-14T08:57:22.127Z",
+      "statusBy": "agent",
+      "statusName": "Pi",
+      "messages": [
+        {
+          "id": "VtyGMQMFxr",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "不用兼容 pi-tui 吧，我没看懂这里什么意思，什么叫要兼容 pi-tui？",
+          "at": "2026-12-14T08:44:22.898Z"
+        },
+        {
+          "id": "y71c1uApP6",
+          "author": "agent",
+          "name": "Pi",
+          "text": "答案是不用兼容,这题已经消失。pi-tui 是 pi 自带的终端界面组件库,pi 的扩展里会 import 它(79 个官方示例里有 29 处),所以「兼容 pi 扩展」才牵扯到「兼容 pi-tui」。你上一轮定了 v1 不做扩展宿主,这条整条就没了:eta 的界面自己写,不背 pi-tui 的账。我原句说得太绕,抱歉。",
+          "at": "2026-12-14T08:56:24.906Z"
+        },
+        {
+          "id": "UkOG4XUzXg",
+          "author": "agent",
+          "name": "Pi",
+          "text": "不用兼容。pi-tui 是 pi 自带的终端界面组件库,扩展会 import 它,所以「兼容 pi 扩展」才牵扯「兼容 pi-tui」。你定了 v1 不做扩展宿主,这条就整条消失:eta 的界面自己写。",
+          "at": "2026-12-14T08:57:21.613Z"
+        }
+      ]
+    },
+    {
+      "id": "ZcBC4raclk",
+      "anchor": {
+        "blockId": "sGgoke2e",
+        "quote": "",
+        "ask": "build-order",
+        "choice": "skeleton",
+        "answer": null
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:43:51.569Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "UZke9m7_ex",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "直接搭 Go 骨架,边读边写",
+          "at": "2026-12-14T08:43:51.569Z"
+        }
+      ]
+    },
+    {
+      "id": "i550O2mbF7",
+      "anchor": {
+        "blockId": "PJlMo-IK",
+        "quote": "",
+        "ask": "provider-scope",
+        "choice": "few",
+        "answer": null
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:44:04.344Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "1cszYtyEKo",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "只接你日常用的两三个",
+          "at": "2026-12-14T08:44:04.344Z"
+        }
+      ]
+    },
+    {
+      "id": "qbAp_9rCWn",
+      "anchor": {
+        "blockId": "*",
+        "quote": "",
+        "submit": true,
+        "asks": [
+          "ext-host",
+          "session-store",
+          "v1-scope",
+          "build-order",
+          "provider-scope",
+          "name-collision"
+        ]
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:44:22.898Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "wSqU4ffNMY",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "Submitted the answers",
+          "at": "2026-12-14T08:44:22.898Z"
+        }
+      ]
+    },
+    {
+      "id": "2-ePbOve1x",
+      "anchor": {
+        "blockId": "F7ijrmIM",
+        "quote": "",
+        "ask": "ext-host",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:45:01.295Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "TuZjmuhpIi",
+          "author": "agent",
+          "name": "Pi",
+          "text": "第一版不做扩展宿主,只留接口。扩展兼容推到第二版,我上轮的 sidecar 主张不落地。",
+          "at": "2026-12-14T08:45:01.295Z"
+        }
+      ]
+    },
+    {
+      "id": "f_bcladIix",
+      "anchor": {
+        "blockId": "StbgaEJn",
+        "quote": "",
+        "ask": "session-store",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:45:01.505Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "mjixAT6qYy",
+          "author": "agent",
+          "name": "Pi",
+          "text": "采用 pi 的 JSONL 树格式。一致性测试仍有效:格式对齐,扩展层推迟说明它现在是会话层的护栏。",
+          "at": "2026-12-14T08:45:01.505Z"
+        }
+      ]
+    },
+    {
+      "id": "QlV1jwNHGx",
+      "anchor": {
+        "blockId": "KmwZRfCq",
+        "quote": "",
+        "ask": "v1-scope",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:45:01.717Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "9c1UKWCzKb",
+          "author": "agent",
+          "name": "Pi",
+          "text": "直接做 TUI,不做无界面过渡。TUI 从第一天在场,副作用是工具输出渲染和状态行要先设计。",
+          "at": "2026-12-14T08:45:01.717Z"
+        }
+      ]
+    },
+    {
+      "id": "gsNis4_6qY",
+      "anchor": {
+        "blockId": "sGgoke2e",
+        "quote": "",
+        "ask": "build-order",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:45:01.932Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "wseuHk2-o0",
+          "author": "agent",
+          "name": "Pi",
+          "text": "直接搭 Go 骨架,边读边写,不出源码地图。",
+          "at": "2026-12-14T08:45:01.932Z"
+        }
+      ]
+    },
+    {
+      "id": "F6-T7GFRtZ",
+      "anchor": {
+        "blockId": "PJlMo-IK",
+        "quote": "",
+        "ask": "provider-scope",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:45:02.165Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "rTrwjgpbDw",
+          "author": "agent",
+          "name": "Pi",
+          "text": "只接日常用的两三个 provider,不铺开厂商。",
+          "at": "2026-12-14T08:45:02.165Z"
+        }
+      ]
+    },
+    {
+      "id": "KWg5snHcpc",
+      "anchor": {
+        "blockId": "dr4PaQTX",
+        "quote": "",
+        "ask": "name-collision",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T08:45:02.401Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "P3ZDeqtZ_a",
+          "author": "agent",
+          "name": "Pi",
+          "text": "命令行和项目都叫 eta,接受搜索被模板引擎淹没。",
+          "at": "2026-12-14T08:45:02.401Z"
+        }
+      ]
+    },
+    {
+      "id": "SaINjCXBe2",
+      "anchor": {
+        "blockId": "QqI0-PXk",
+        "quote": "",
+        "ask": "provider-first",
+        "choice": null,
+        "answer": "就先接 mapgie 这种吧，实际上和 openai comp 应该是一样的端点"
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T15:56:45.331Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "SuInvAm_jp",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "就先接 mapgie 这种吧，实际上和 openai comp 应该是一样的端点",
+          "at": "2026-12-14T15:56:45.331Z"
+        }
+      ]
+    },
+    {
+      "id": "iccKAJ5iNm",
+      "anchor": {
+        "blockId": "fCzaxKgT",
+        "quote": "",
+        "ask": "session-dir",
+        "choice": "own",
+        "answer": null
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T15:56:50.129Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "4ShX2ksOAB",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "自己的目录,只做格式兼容",
+          "at": "2026-12-14T15:56:50.129Z"
+        }
+      ]
+    },
+    {
+      "id": "0js7D6kQPt",
+      "anchor": {
+        "blockId": "xMuG5Oq2",
+        "quote": "",
+        "ask": "context-files",
+        "choice": "agents-skills",
+        "answer": null
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T15:57:00.771Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "Zgin8MHvgn",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "AGENTS.md 加 skills",
+          "at": "2026-12-14T15:57:00.771Z"
+        }
+      ]
+    },
+    {
+      "id": "o2_rrauVjQ",
+      "anchor": {
+        "blockId": "T9_1rzIy",
+        "quote": "",
+        "ask": "daily-basics",
+        "choice": [
+          "image",
+          "thinking",
+          "bash"
+        ],
+        "answer": null
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T15:57:09.924Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "gOT26tezBL",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "read 与粘贴支持图片 + 思考档位的键位入口 + bash 的后台长任务",
+          "at": "2026-12-14T15:57:09.924Z"
+        }
+      ]
+    },
+    {
+      "id": "IlmRliIHSD",
+      "anchor": {
+        "blockId": "*",
+        "quote": "",
+        "submit": true,
+        "asks": [
+          "provider-first",
+          "session-dir",
+          "context-files",
+          "daily-basics"
+        ]
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T15:57:11.604Z",
+      "statusBy": "human",
+      "messages": [
+        {
+          "id": "rAkgr8jh-8",
+          "author": "human",
+          "name": "0froq",
+          "avatar": "/api/avatar/user/wgrdy23vnNkeg_UdZOcZ",
+          "text": "Submitted the answers",
+          "at": "2026-12-14T15:57:11.604Z"
+        }
+      ]
+    },
+    {
+      "id": "OHBoYYYLGd",
+      "anchor": {
+        "blockId": "QqI0-PXk",
+        "quote": "",
+        "ask": "provider-first",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T15:57:58.034Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "WvoH3J1_bi",
+          "author": "agent",
+          "name": "Pi",
+          "text": "第一家接本机 magpie 的 openai-completions 口(127.0.0.1:3425/v1)。第二家定为同一中转的 anthropic-messages 口(你 models.json 里已有一个模型用它),同中转不同协议,正好逼出抽象漏洞。凭据来源你没说,我定了:只读 ~/.pi/agent/models.json 的 magpie 条目,环境变量可覆盖。",
+          "at": "2026-12-14T15:57:58.034Z"
+        }
+      ]
+    },
+    {
+      "id": "W8uoYT5zVt",
+      "anchor": {
+        "blockId": "fCzaxKgT",
+        "quote": "",
+        "ask": "session-dir",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T15:57:58.255Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "xUSq2Ml02G",
+          "author": "agent",
+          "name": "Pi",
+          "text": "会话写 ~/.eta/sessions/,格式对齐 pi 1.9.1。M3 验收改为拿真实 pi 会话文件的副本做解析测试。",
+          "at": "2026-12-14T15:57:58.255Z"
+        }
+      ]
+    },
+    {
+      "id": "KelGJszvX1",
+      "anchor": {
+        "blockId": "xMuG5Oq2",
+        "quote": "",
+        "ask": "context-files",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T15:57:58.478Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "szvcu9giYY",
+          "author": "agent",
+          "name": "Pi",
+          "text": "AGENTS.md 加 skills。发现规则沿用 pi:全局 ~/.pi/agent/、项目从 cwd 向上查找、.agents/skills 也算。",
+          "at": "2026-12-14T15:57:58.478Z"
+        }
+      ]
+    },
+    {
+      "id": "xtAbe8dXjR",
+      "anchor": {
+        "blockId": "T9_1rzIy",
+        "quote": "",
+        "ask": "daily-basics",
+        "note": true
+      },
+      "status": "open",
+      "statusAt": "2026-12-14T15:57:58.712Z",
+      "statusBy": "agent",
+      "messages": [
+        {
+          "id": "HYuq6EQsUv",
+          "author": "agent",
+          "name": "Pi",
+          "text": "图片、思考档位键位、bash 后台长任务,三样都要,都写进 M2 到 M4。",
+          "at": "2026-12-14T15:57:58.712Z"
+        }
+      ]
+    }
+  ]
+}
